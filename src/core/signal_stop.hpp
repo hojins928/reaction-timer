@@ -1,20 +1,17 @@
 #ifndef RT_CORE_SIGNAL_STOP_HPP_
 #define RT_CORE_SIGNAL_STOP_HPP_
 
-// Taken from the lab common header (mep/common/signal_stop.hpp).
-// Ctrl-C (SIGINT), SIGTERM and SIGHUP only set a flag, so the main loop can
-// leave normally and release the GPIO lines and turn the LEDs off.
-
+// 실습 공용 헤더(signal_stop.hpp) 재사용: Ctrl-C 시 플래그만 세우고 정상 종료
 #include <csignal>
 
-namespace {  // NOLINT
+namespace {
 volatile sig_atomic_t g_stop_requested = 0;
 
 void HandleStopSignal(int signal_number) {
   (void)signal_number;
   g_stop_requested = 1;
 }
-}  // namespace
+}
 
 inline bool InstallStopHandler() {
   return std::signal(SIGINT, HandleStopSignal) != SIG_ERR &&
@@ -24,4 +21,4 @@ inline bool InstallStopHandler() {
 
 inline bool StopRequested() { return g_stop_requested != 0; }
 
-#endif  // RT_CORE_SIGNAL_STOP_HPP_
+#endif
