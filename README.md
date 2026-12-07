@@ -23,7 +23,7 @@
 | LCD V0 (명암) | 1kΩ → GND |
 | LCD A / K (백라이트) | 220Ω → 5V / GND |
 
-회로도: (이미지 추가 예정)
+![회로도](docs/schematic.svg)
 
 ## 동작
 
